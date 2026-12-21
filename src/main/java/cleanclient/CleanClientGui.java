@@ -1,7 +1,5 @@
 package cleanclient;
 
-import java.io.IOException;
-
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.gui.GuiScreen;
@@ -90,7 +88,7 @@ public class CleanClientGui extends GuiScreen {
     }
 
     @Override
-    protected void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
+    protected void mouseClicked(int mouseX, int mouseY, int mouseButton)  {
         super.mouseClicked(mouseX, mouseY, mouseButton);
         if (mouseButton != 0) return;
 
