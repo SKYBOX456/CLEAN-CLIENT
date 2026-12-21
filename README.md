@@ -19,7 +19,7 @@
 **CLEAN CLIENT is a Forge mod (.jar), not a separate launcher app.** It runs inside Minecraft Java 1.7.2 with a compatible Forge installation.
 
 <p align="center">
-  <a href="https://github.com/SKYBOX456/CLEAN-CLIENT/actions/runs/50804946885">
+  <a href="https://github.com/SKYBOX456/CLEAN-CLIENT/actions/workflows/build.yml">
     <strong>⬇ DOWNLOAD LATEST BUILD</strong>
   </a>
   <br>
