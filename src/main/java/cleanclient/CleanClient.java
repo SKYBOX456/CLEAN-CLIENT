@@ -13,11 +13,15 @@ import net.minecraftforge.common.MinecraftForge;
 public class CleanClient {
     public static final String MODID = "cleanclient";
     public static final String NAME = "CLEAN CLIENT";
-    public static final String VERSION = "0.2.0";
+    public static final String VERSION = "0.3.0";
+
+    public static SprintToggle SPRINT;
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        // Forge's event bus receives HUD render and mouse input events.
         MinecraftForge.EVENT_BUS.register(new ClientHud());
+
+        SPRINT = new SprintToggle();
+        SPRINT.register();
     }
 }
