@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "cleanclient",
+    "name": "CLEAN CLIENT",
+    "description": "A lightweight and configurable PvP-focused client for Minecraft 1.7.2.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["SKYBOX456"],
+    "credits": "Created for the CLEAN CLIENT project.",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
