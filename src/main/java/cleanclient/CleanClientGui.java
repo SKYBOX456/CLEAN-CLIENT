@@ -20,9 +20,9 @@ public class CleanClientGui extends GuiScreen {
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         drawDefaultBackground();
 
-        int left = Math.max(18, this.width / 2 - 175);
-        int top = Math.max(18, this.height / 2 - 105);
-        int right = Math.min(this.width - 18, left + 350);
+        int left = Math.max(18, this.width / 2 - 165);
+        int top = Math.max(18, this.height / 2 - 85);
+        int right = Math.min(this.width - 18, left + 330);
         int bottom = Math.min(this.height - 18, top + 210);
 
         drawRect(left, top, right, bottom, 0xF20B1018);
@@ -30,35 +30,35 @@ public class CleanClientGui extends GuiScreen {
         drawRect(left, top + 3, left + 104, bottom, 0xFF101923);
         drawRect(left + 104, top + 3, left + 105, bottom, 0xFF263746);
 
-        this.fontRendererObj.drawString("CLEAN", left + 13, top + 16, 0xFFFFFFFF);
-        this.fontRendererObj.drawString("CLIENT", left + 13, top + 28, 0xFF20D9E8);
-        this.fontRendererObj.drawString("MINECRAFT 1.7.2", left + 13, top + 45, 0xFF8195A8);
+        this.fontRendererObj.drawString("CLEAN", left + 13, top + 12, 0xFFFFFFFF);
+        this.fontRendererObj.drawString("CLIENT", left + 13, top + 24, 0xFF20D9E8);
+        this.fontRendererObj.drawString("MINECRAFT 1.7.2", left + 13, top + 39, 0xFF8195A8);
 
         for (int i = 0; i < PAGES.length; i++) {
-            int y = top + 68 + i * 27;
+            int y = top + 57 + i * 23;
             boolean selected = page == i;
             if (selected) {
-                drawRect(left + 7, y - 5, left + 97, y + 17, 0xFF183744);
+                drawRect(left + 7, y - 4, left + 97, y + 15, 0xFF183744);
                 drawRect(left + 7, y - 5, left + 10, y + 17, 0xFF20D9E8);
             }
-            this.fontRendererObj.drawString(PAGES[i], left + 17, y + 2,
+            this.fontRendererObj.drawString(PAGES[i], left + 17, y + 1,
                 selected ? 0xFF20D9E8 : 0xFFB7C4D0);
         }
 
-        this.fontRendererObj.drawString("CLEAN CLIENT", left + 120, top + 17, 0xFFFFFFFF);
-        this.fontRendererObj.drawString("LIGHTWEIGHT  /  PvP UTILITY", left + 120, top + 30, 0xFF8195A8);
+        this.fontRendererObj.drawString("CLEAN CLIENT", left + 120, top + 12, 0xFFFFFFFF);
+        this.fontRendererObj.drawString("LIGHTWEIGHT  /  PvP UTILITY", left + 120, top + 25, 0xFF8195A8);
         drawRect(left + 120, top + 47, right - 16, top + 48, 0xFF263746);
 
         if (page == 0) {
-            this.fontRendererObj.drawString("Welcome back.", left + 120, top + 65, 0xFFFFFFFF);
-            this.fontRendererObj.drawString("Your client is ready for the game.", left + 120, top + 82, 0xFFB7C4D0);
-            drawStatus(left + 120, top + 111, "HUD", CleanClient.HUD_ENABLED);
-            drawStatus(left + 120, top + 137, "TOGGLE SPRINT", CleanClient.SPRINT != null && CleanClient.SPRINT.isEnabled());
+            this.fontRendererObj.drawString("Welcome back.", left + 120, top + 55, 0xFFFFFFFF);
+            this.fontRendererObj.drawString("Your client is ready for the game.", left + 120, top + 70, 0xFFB7C4D0);
+            drawStatus(left + 120, top + 92, "HUD", CleanClient.HUD_ENABLED);
+            drawStatus(left + 120, top + 114, "TOGGLE SPRINT", CleanClient.SPRINT != null && CleanClient.SPRINT.isEnabled());
         } else if (page == 1) {
             this.fontRendererObj.drawString("HUD SETTINGS", left + 120, top + 65, 0xFF20D9E8);
-            this.fontRendererObj.drawString("Show the on-screen information panel.", left + 120, top + 85, 0xFFB7C4D0);
-            drawOption(left + 120, top + 112, right - 16, "HUD OVERLAY", CleanClient.HUD_ENABLED);
-            this.fontRendererObj.drawString("Includes CPS, keystrokes and sprint status.", left + 120, top + 143, 0xFF8195A8);
+            this.fontRendererObj.drawString("Show the on-screen information panel.", left + 120, top + 73, 0xFFB7C4D0);
+            drawOption(left + 120, top + 94, right - 16, "HUD OVERLAY", CleanClient.HUD_ENABLED);
+            this.fontRendererObj.drawString("Includes CPS, keystrokes and sprint status.", left + 120, top + 121, 0xFF8195A8);
         } else if (page == 2) {
             this.fontRendererObj.drawString("MOVEMENT", left + 120, top + 65, 0xFF20D9E8);
             this.fontRendererObj.drawString("Simple sprint toggle for normal movement.", left + 120, top + 85, 0xFFB7C4D0);
@@ -66,13 +66,13 @@ public class CleanClientGui extends GuiScreen {
                 CleanClient.SPRINT != null && CleanClient.SPRINT.isEnabled());
         } else {
             this.fontRendererObj.drawString("CLIENT INFORMATION", left + 120, top + 65, 0xFF20D9E8);
-            this.fontRendererObj.drawString("Version: 0.4.0", left + 120, top + 88, 0xFFB7C4D0);
-            this.fontRendererObj.drawString("Minecraft: Java Edition 1.7.2", left + 120, top + 105, 0xFFB7C4D0);
-            this.fontRendererObj.drawString("Loader: Minecraft Forge", left + 120, top + 122, 0xFFB7C4D0);
-            this.fontRendererObj.drawString("Designed to stay lightweight.", left + 120, top + 151, 0xFF8195A8);
+            this.fontRendererObj.drawString("Version: 0.4.0", left + 120, top + 76, 0xFFB7C4D0);
+            this.fontRendererObj.drawString("Minecraft: Java Edition 1.7.2", left + 120, top + 91, 0xFFB7C4D0);
+            this.fontRendererObj.drawString("Loader: Minecraft Forge", left + 120, top + 106, 0xFFB7C4D0);
+            this.fontRendererObj.drawString("Designed to stay lightweight.", left + 120, top + 128, 0xFF8195A8);
         }
 
-        this.fontRendererObj.drawString("RIGHT SHIFT  -  CLOSE WITH ESC", left + 120, bottom - 18, 0xFF607789);
+        this.fontRendererObj.drawString("RIGHT SHIFT  -  CLOSE WITH ESC", left + 120, bottom - 14, 0xFF607789);
         super.drawScreen(mouseX, mouseY, partialTicks);
     }
 
@@ -99,7 +99,7 @@ public class CleanClientGui extends GuiScreen {
 
         if (mouseX >= left + 7 && mouseX <= left + 100) {
             for (int i = 0; i < PAGES.length; i++) {
-                int y = top + 68 + i * 27;
+                int y = top + 57 + i * 23;
                 if (mouseY >= y - 5 && mouseY <= y + 17) {
                     page = i;
                     return;
@@ -107,10 +107,10 @@ public class CleanClientGui extends GuiScreen {
             }
         }
 
-        if (page == 1 && mouseY >= top + 112 && mouseY <= top + 137
+        if (page == 1 && mouseY >= top + 94 && mouseY <= top + 119
                 && mouseX >= left + 120) {
             CleanClient.HUD_ENABLED = !CleanClient.HUD_ENABLED;
-        } else if (page == 2 && mouseY >= top + 112 && mouseY <= top + 137
+        } else if (page == 2 && mouseY >= top + 94 && mouseY <= top + 119
                 && mouseX >= left + 120 && CleanClient.SPRINT != null) {
             CleanClient.SPRINT.setEnabled(!CleanClient.SPRINT.isEnabled());
         }
