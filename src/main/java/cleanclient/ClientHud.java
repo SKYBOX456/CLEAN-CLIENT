@@ -45,7 +45,7 @@ public class ClientHud {
 
         int y = 5;
         mc.fontRenderer.drawStringWithShadow(
-            "CLEAN CLIENT  |  FPS: " + Minecraft.debugFPS,
+            "CLEAN CLIENT  |  1.7.2",
             5, y, 0xFFFFFF
         );
 
