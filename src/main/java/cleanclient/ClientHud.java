@@ -44,20 +44,20 @@ public class ClientHud {
         removeOldClicks(rightClicks, now);
 
         int y = 5;
-        mc.fontRendererObj.drawStringWithShadow(
-            "CLEAN CLIENT  |  FPS: " + Minecraft.getDebugFPS(),
+        mc.fontRenderer.drawStringWithShadow(
+            "CLEAN CLIENT  |  FPS: " + Minecraft.debugFPS,
             5, y, 0xFFFFFF
         );
 
         y += 12;
-        mc.fontRendererObj.drawStringWithShadow(
+        mc.fontRenderer.drawStringWithShadow(
             "CPS  L: " + leftClicks.size() + "  R: " + rightClicks.size(),
             5, y, 0x55FFFF
         );
 
         y += 12;
         boolean sprintOn = CleanClient.SPRINT != null && CleanClient.SPRINT.isEnabled();
-        mc.fontRendererObj.drawStringWithShadow(
+        mc.fontRenderer.drawStringWithShadow(
             "TOGGLE SPRINT: " + (sprintOn ? "ON" : "OFF") + " [V]",
             5, y, sprintOn ? 0x55FF55 : 0xAAAAAA
         );
@@ -73,7 +73,7 @@ public class ClientHud {
     private void drawKey(String name, int keyCode, int x, int y) {
         boolean pressed = Keyboard.isKeyDown(keyCode);
         int color = pressed ? 0x55FF55 : 0xFFFFFF;
-        mc.fontRendererObj.drawStringWithShadow("[" + name + "]", x, y, color);
+        mc.fontRenderer.drawStringWithShadow("[" + name + "]", x, y, color);
     }
 
     private void removeOldClicks(List<Long> clicks, long now) {
