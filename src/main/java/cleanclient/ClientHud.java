@@ -55,6 +55,13 @@ public class ClientHud {
             5, y, 0x55FFFF
         );
 
+        y += 12;
+        boolean sprintOn = CleanClient.SPRINT != null && CleanClient.SPRINT.isEnabled();
+        mc.fontRendererObj.drawStringWithShadow(
+            "TOGGLE SPRINT: " + (sprintOn ? "ON" : "OFF") + " [V]",
+            5, y, sprintOn ? 0x55FF55 : 0xAAAAAA
+        );
+
         y += 14;
         drawKey("W", Keyboard.KEY_W, 17, y);
         drawKey("A", Keyboard.KEY_A, 5, y + 12);
