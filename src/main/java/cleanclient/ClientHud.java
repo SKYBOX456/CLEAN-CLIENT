@@ -35,7 +35,7 @@ public class ClientHud {
 
     @SubscribeEvent
     public void onRenderOverlay(RenderGameOverlayEvent.Post event) {
-        if (event.type != RenderGameOverlayEvent.ElementType.ALL || mc.thePlayer == null) {
+        if (!CleanClient.HUD_ENABLED || event.type != RenderGameOverlayEvent.ElementType.ALL || mc.thePlayer == null) {
             return;
         }
 
