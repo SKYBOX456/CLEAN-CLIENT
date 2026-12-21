@@ -8,7 +8,6 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
-
 import org.lwjgl.input.Keyboard;
 
 @SideOnly(Side.CLIENT)
@@ -39,7 +38,7 @@ public class SprintToggle {
         }
 
         if (toggleKey.isPressed()) {
-            enabled = !enabled;
+            setEnabled(!enabled);
         }
 
         mc.thePlayer.setSprinting(enabled);
@@ -47,5 +46,12 @@ public class SprintToggle {
 
     public boolean isEnabled() {
         return enabled;
+    }
+
+    public void setEnabled(boolean value) {
+        enabled = value;
+        if (!enabled && mc.thePlayer != null) {
+            mc.thePlayer.setSprinting(false);
+        }
     }
 }
