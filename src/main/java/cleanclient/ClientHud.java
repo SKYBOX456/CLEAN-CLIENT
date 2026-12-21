@@ -10,6 +10,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.MouseEvent;
 
@@ -62,18 +63,25 @@ public class ClientHud {
             5, y, sprintOn ? 0x55FF55 : 0xAAAAAA
         );
 
-        y += 14;
-        drawKey("W", Keyboard.KEY_W, 17, y);
-        drawKey("A", Keyboard.KEY_A, 5, y + 12);
-        drawKey("S", Keyboard.KEY_S, 17, y + 12);
-        drawKey("D", Keyboard.KEY_D, 29, y + 12);
-        drawKey("SPACE", Keyboard.KEY_SPACE, 5, y + 24);
+        y += 16;
+        drawKey("W", Keyboard.KEY_W, 17, y, false);
+        drawKey("A", Keyboard.KEY_A, 5, y + 13, false);
+        drawKey("S", Keyboard.KEY_S, 17, y + 13, false);
+        drawKey("D", Keyboard.KEY_D, 29, y + 13, false);
+        drawKey("SPACE", Keyboard.KEY_SPACE, 5, y + 26, true);
     }
 
-    private void drawKey(String name, int keyCode, int x, int y) {
+    private void drawKey(String name, int keyCode, int x, int y, boolean wide) {
         boolean pressed = Keyboard.isKeyDown(keyCode);
-        int color = pressed ? 0x55FF55 : 0xFFFFFF;
-        mc.fontRenderer.drawStringWithShadow("[" + name + "]", x, y, color);
+        int width = wide ? 38 : 11;
+        int background = pressed ? 0xCC087F8C : 0xCC202830;
+        int border = pressed ? 0xFF55FFFF : 0xFF59636F;
+        int textColor = pressed ? 0xFFFFFFFF : 0xFFDFE7EF;
+
+        Gui.drawRect(x, y, x + width, y + 11, border);
+        Gui.drawRect(x + 1, y + 1, x + width - 1, y + 10, background);
+        int textWidth = mc.fontRenderer.getStringWidth(name);
+        mc.fontRenderer.drawStringWithShadow(name, x + (width - textWidth) / 2, y + 2, textColor);
     }
 
     private void removeOldClicks(List<Long> clicks, long now) {
