@@ -58,7 +58,7 @@ jobs:
               with open(destination, "wb") as output:
                   output.write(data)
               with open(destination + ".md5", "w") as output:
-                  output.write(hashlib.md5(data).hexdigest() + "\\n" + sha1)
+                  output.write(hashlib.md5(data).hexdigest() + "\n" + sha1)
               print("Prepared", destination, "SHA-1", sha1)
 
           asset_index = metadata["assetIndex"]
