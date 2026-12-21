@@ -2,7 +2,7 @@ package cleanclient;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.FMLCommonHandler;
+import net.minecraftforge.common.MinecraftForge;
 
 @Mod(
     modid = CleanClient.MODID,
@@ -13,12 +13,11 @@ import cpw.mods.fml.common.FMLCommonHandler;
 public class CleanClient {
     public static final String MODID = "cleanclient";
     public static final String NAME = "CLEAN CLIENT";
-    public static final String VERSION = "0.1.0";
+    public static final String VERSION = "0.2.0";
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        if (FMLCommonHandler.instance().getSide().isClient()) {
-            FMLCommonHandler.instance().bus().register(new ClientHud());
-        }
+        // Forge's event bus receives HUD render and mouse input events.
+        MinecraftForge.EVENT_BUS.register(new ClientHud());
     }
 }
